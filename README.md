@@ -1,4 +1,4 @@
-﻿# Last Minutes Deal — Payment Page
+# Last Minutes Deal — Payment Page
 
 A pixel-matched Flutter implementation of the **LMD Payment Page** UI, built from a Figma design spec.
 Font: **Plus Jakarta Sans** via `google_fonts`.
@@ -22,14 +22,20 @@ The app renders a mobile payment checkout screen (390 px wide) that includes:
 ## 🗂 Project Structure
 
 ```
-counter_app/
+LMD_assignment/
 ├── lib/
 │   └── main.dart          # All UI code — single-file architecture
+├── android/               # Android platform config
+├── ios/                   # iOS platform config
+├── test/
+│   └── widget_test.dart
 ├── pubspec.yaml           # Dependencies
+├── pubspec.lock
+├── analysis_options.yaml
 └── README.md
 ```
 
-> All widgets live in `main.dart`. For a production app, split into
+> All widgets live in `lib/main.dart`. For a production app, split into
 > `lib/pages/`, `lib/widgets/`, and `lib/theme/` as the app grows.
 
 ---
@@ -127,19 +133,23 @@ dependencies:
 ### Setup & Run
 
 ```bash
-# 1. Install dependencies
+# 1. Clone the repo
+git clone https://github.com/3107Alok/LMD_assignment.git
+cd LMD_assignment
+
+# 2. Install dependencies
 flutter pub get
 
-# 2. Run on a connected device / emulator
+# 3. Run on a connected device / emulator
 flutter run
 
-# 3. Run on Chrome (web)
+# 4. Run on Chrome (web)
 flutter run -d chrome
 ```
 
 ### Hot Reload
 
-While the app is running, press **`r`** in the terminal to hot reload, or **`R`** for a full restart.
+While the app is running, press **`r`** to hot reload or **`R`** for a full restart.
 
 ---
 
@@ -157,10 +167,11 @@ Tapping either payment option calls `setState()` to update `_selectedMethod`, wh
 
 ## ✅ Code Quality Notes
 
-- All colours are referenced via `AppColors` tokens — no raw hex literals in widget code.
+- All colours referenced via `AppColors` tokens — no raw hex literals in widget code.
 - `withOpacity()` (deprecated) replaced with `withValues(alpha:)` throughout.
-- Payment badges use `Wrap` instead of `Row` to safely handle narrow screens without overflow.
+- Payment badges use `Wrap` instead of `Row` to handle narrow screens without overflow.
 - Scrollable content has bottom padding so the sticky footer never obscures the last card.
+- `flutter analyze` — **No issues found.**
 
 ---
 
